@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D0_N0T_ENTER</title>
+
+<style>
+/* ---------- GLOBAL CURSED ENERGY ---------- */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body.cursed {
+    background-color: #000;
+    color: #ff0000;
+    font-family: "Courier New", monospace;
+    cursor: crosshair;
+    overflow: hidden;
+    animation: flicker 0.2s infinite;
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,0,0,0.08),
+            rgba(255,0,0,0.08) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+}
+
+@keyframes flicker {
+    0%   { opacity: 0.97; filter: none; }
+    30%  { opacity: 0.9;  filter: contrast(1.2) hue-rotate(3deg); }
+    60%  { opacity: 0.95; filter: saturate(1.3) blur(0.2px); }
+    100% { opacity: 0.99; filter: none; }
+}
+
+@keyframes screenShake {
+    0%   { transform: translate(0,0); }
+    25%  { transform: translate(4px,-4px); }
+    50%  { transform: translate(-4px,3px); }
+    75%  { transform: translate(3px,4px); }
+    100% { transform: translate(0,0); }
+}
+
+h1 {
+    font-size: 4rem;
+    animation: screenShake 0.2s infinite, glow 1.2s infinite alternate;
+    text-shadow: 2px 2px 2px #0f0, -2px -2px 2px #00f, 0 0 15px red;
+    letter-spacing: 0.3rem;
+}
+
+@keyframes glow {
+    from { opacity: 0.7; text-shadow: 0 0 5px red; }
+    to   { opacity: 1;   text-shadow: 0 0 20px red; }
+}
+
+.container {
+    background: rgba(20, 0, 0, 0.9);
+    padding: 50px;
+    border: 2px dashed red;
+    box-shadow: 0 0 20px red, inset 0 0 25px #400;
+    text-align: center;
+    max-width: 600px;
+    margin: 100px auto;
+    position: relative;
+}
+
+.container::after {
+    content: "/// corrupted ///";
+    position: absolute;
+    bottom: -30px;
+    right: 10px;
+    font-size: 0.7rem;
+    opacity: 0.5;
+}
+
+p {
+    margin-bottom: 25px;
+}
+
+input {
+    background: black;
+    border: 1px solid red;
+    color: red;
+    padding: 15px;
+    width: 250px;
+    font-size: 1.2rem;
+    outline: none;
+    text-align: center;
+    box-shadow: 0 0 10px #400;
+}
+
+input:focus {
+    box-shadow: 0 0 20px red;
+}
+
+button {
+    background: red;
+    color: black;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border: none;
+    margin-left: 10px;
+    box-shadow: 0 0 10px red;
+}
+button:hover {
+    background: white;
+    color: red;
+    text-shadow: 0 0 10px red;
+}
+
+/* ---------- CURSED MARQUEE ---------- */
+.creepy-marquee {
+    width: 100%;
+    background: red;
+    color: black;
+    position: fixed;
+    top: 0;
+    font-weight: bold;
+    animation: glitchBar 0.2s infinite;
+    z-index: 5;
+    overflow: hidden;
+}
+
+@keyframes glitchBar {
+    0%   { height: 20px; letter-spacing: 1px; }
+    50%  { height: 26px; letter-spacing: 5px; }
+    100% { height: 20px; letter-spacing: 2px; }
+}
+
+/* ---------- LEVEL 2: THE VOID ---------- */
+body.void {
+    background: black;
+    cursor: none;
+    overflow: hidden;
+    animation: voidPulse 5s infinite alternate;
+}
+
+@keyframes voidPulse {
+    from { background-color: #000; filter: none; }
+    to   { background-color: #050505; filter: hue-rotate(-5deg); }
+}
+
+.void-whisper {
+    position: fixed;
+    color: #ff0000;
+    font-size: 1.1rem;
+    opacity: 0;
+    user-select: none;
+    animation: whisperFloat 3s infinite;
+    pointer-events: none;
+}
+
+@keyframes whisperFloat {
+    0%   { opacity: 0; transform: translateY(0) scale(1); }
+    30%  { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.05); }
+}
+
+/* fake cursor */
+.cursed-cursor {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid red;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    z-index: 9998;
+}
+
+/* Level 2 link: almost invisible, drifting, corrupting */
+.level2-link {
+    color: #050505; /* basically invisible on black */
+    font-size: 2rem;
+    text-decoration: none;
+    user-select: text;
+    padding: 15px 25px;
+    position: absolute;
+    border: 1px dashed rgba(255,0,0,0.2);
+    box-shadow: 0 0 10px rgba(255,0,0,0.15);
+    background: rgba(0, 0, 0, 0.95);
+    text-align: center;
+    transform-origin: center;
+    transition: transform 0.1s;
+}
+
+.level2-link::selection {
+    background: white;
+    color: black;
+}
+
+/* text selection global */
+::selection {
+    background: white;
+    color: black;
+}
+
+/* fake BSOD before redirect */
+.bsod {
+    position: fixed;
+    inset: 0;
+    background: #0000aa;
+    color: #fff;
+    font-family: "Consolas", monospace;
+    z-index: 99999;
+    padding: 40px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body class="cursed">
+
+<div class="creepy-marquee">
+    <marquee scrollamount="30">
+        DO NOT TRUST YOUR EYES • THEY ARE LYING • TURN BACK • IT IS BEHIND YOU • RUN • WHY ARE YOU STILL HERE • THIS IS NOT A GAME •
+    </marquee>
+</div>
+
+<div class="container">
+    <h1>LOCKED</h1>
+    <!-- LVL1: if they read the source, they see the key -->
+    <!-- KEY_FOR_LVL1 = "u7cK9xk" -->
+    <!-- (ignore the other one, it's wrong) -->
+    <!-- fake_key = "not_this_one" -->
+    <p>ACCESS REQUIRES KEY</p>
+    <input type="text" id="cursedInput" placeholder="key..." autocomplete="off">
+    <button onclick="attemptEntry()">ENTER</button>
+</div>
+
+<script>
+/* ---------- CONSTANTS ---------- */
+const LVL1_KEY = "u7cK9xk"; // Level 1: real key
+const DRIVE_URL = "https://drive.google.com/drive/folders/1xsPJXtFv5tVBeuXEYW8GSHvgWATHAoUJ?usp=share_link";
+const LEVEL2_TEXT = ">> CLICK HERE FOR LEVEL 2 <<";
+const LEVEL2_TEXT_NORMALIZED = LEVEL2_TEXT.toLowerCase().replace(/\s+/g, " ").trim();
+
+let level2Unlocked = false;
+let cursedCursorElement = null;
+let audioCtxStarted = false;
+
+/* ---------- TITLE CORRUPTION ---------- */
+const titles = [
+    "D0_N0T_ENTER",
+    "ARE_Y0U_ST1LL_THERE",
+    "IT_SEES_YOU",
+    "TOO_LATE_TO_STOP",
+    "YOU_SHOULD_HAVE_LEFT"
+];
+
+setInterval(() => {
+    if (Math.random() < 0.3) {
+        document.title = titles[Math.floor(Math.random() * titles.length)];
+    }
+}, 2000);
+
+window.addEventListener("blur", () => {
+    document.title = "DONT LEAVE";
+});
+
+/* ---------- FAKE DEV WARNING ---------- */
+setTimeout(() => {
+    if (window.console) {
+        console.log("%cSTOP.", "color:red;font-size:30px;font-weight:bold;");
+        console.log("Looking at the code won't help you. (It will.)");
+    }
+}, 1000);
+
+/* ---------- LEVEL 1 LOGIC ---------- */
+function attemptEntry() {
+    const input = document.getElementById('cursedInput');
+    const val = input.value.trim();
+    
+    // very small chance to lie even if correct, just once in a while
+    if (val === LVL1_KEY && Math.random() < 0.15) {
+        wrong("NOT YET");
+        return;
+    }
+
+    if (val === LVL1_KEY) {
+        enterTheVoid();
+    } else {
+        wrong();
+    }
+}
+
+function wrong(msg) {
+    const input = document.getElementById('cursedInput');
+    input.value = "";
+    input.placeholder = msg || "WRONG";
+
+    document.body.style.background = "#300";
+    setTimeout(() => document.body.style.background = "#000", 150);
+
+    // random extra glitch
+    if (Math.random() < 0.4) {
+        flash();
+    }
+}
+
+/* ---------- LEVEL 2 ACTIVATION ---------- */
+function enterTheVoid() {
+    document.body.className = "void";
+    document.body.innerHTML = "";
+
+    startCursedAudio();
+    spawnWhispers();
+    spawnLevel2Link();
+    setupSelectionPuzzle();
+    spawnCursedCursor();
+
+    // more curse: disable context menu
+    window.addEventListener("contextmenu", e => e.preventDefault());
+
+    if (Math.random() < 0.5) flash();
+}
+
+/* ---------- RANDOM FLYING TEXT ---------- */
+function spawnWhispers() {
+    const phrases = [
+        "you shouldn't be here",
+        "why did you come",
+        "it watches you",
+        "turn back",
+        "this is wrong",
+        "leave now",
+        "you were warned",
+        "the code is staring",
+        "nothing is random",
+        "stop reading",
+        "LEVEL 2 IS A MISTAKE",
+        "its behind the screen"
+    ];
+    
+    setInterval(() => {
+        const w = document.createElement("div");
+        w.className = "void-whisper";
+        w.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+        w.style.left = Math.random() * window.innerWidth + "px";
+        w.style.top = (Math.random() * window.innerHeight) + "px";
+        w.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(w);
+        setTimeout(() => w.remove(), 4000);
+    }, 500);
+}
+
+/* ---------- CURSED CURSOR ---------- */
+function spawnCursedCursor() {
+    cursedCursorElement = document.createElement("div");
+    cursedCursorElement.className = "cursed-cursor";
+    document.body.appendChild(cursedCursorElement);
+
+    let cx = window.innerWidth / 2;
+    let cy = window.innerHeight / 2;
+
+    window.addEventListener("mousemove", (e) => {
+        // lag behind the real cursor slightly
+        cx += (e.clientX - cx) * 0.2;
+        cy += (e.clientY - cy) * 0.2;
+        cursedCursorElement.style.left = (cx - 7) + "px";
+        cursedCursorElement.style.top = (cy - 7) + "px";
+    });
+}
+
+/* ---------- LEVEL 2 ENTRY OBJECT ---------- */
+let level2Link;
+let linkCorruptInterval;
+
+function spawnLevel2Link() {
+    const link = document.createElement("span");
+    link.className = "level2-link";
+    link.textContent = LEVEL2_TEXT;
+
+    // roughly center
+    link.style.left = (window.innerWidth / 2 - 220) + "px";
+    link.style.top = (window.innerHeight / 2 - 40) + "px";
+
+    // dodge cursor
+    link.addEventListener("mouseover", () => {
+        const newX = Math.random() * (window.innerWidth - 300);
+        const newY = Math.random() * (window.innerHeight - 100);
+        link.style.left = newX + "px";
+        link.style.top = newY + "px";
+    });
+
+    // clicking is a red herring
+    link.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.body.style.animation = "screenShake 0.12s";
+        setTimeout(() => document.body.style.animation = "voidPulse 5s infinite alternate", 150);
+    });
+
+    // slow spin + corruption
+    let angle = 0;
+    setInterval(() => {
+        angle += 2;
+        link.style.transform = "rotate(" + angle + "deg)";
+    }, 120);
+
+    // occasionally corrupt characters visually
+    linkCorruptInterval = setInterval(() => {
+        if (Math.random() < 0.4) {
+            link.textContent = corruptText(LEVEL2_TEXT);
+        } else {
+            link.textContent = LEVEL2_TEXT;
+        }
+    }, 500);
+
+    document.body.appendChild(link);
+    level2Link = link;
+}
+
+/* ---------- TEXT CORRUPTION ---------- */
+function corruptText(base) {
+    const glitchChars = ["#", "?", "!", "Ξ", "Ø", "∴", "░", "█", "•"];
+    return base.split("").map(ch => {
+        if (ch === " " || ch === "<" || ch === ">") return ch;
+        if (Math.random() < 0.2) {
+            return glitchChars[Math.floor(Math.random() * glitchChars.length)];
+        }
+        return ch;
+    }).join("");
+}
+
+/* ---------- LEVEL 2 REAL UNLOCK: TEXT SELECTION ---------- */
+/*
+   Puzzle:
+   Level 1 = find key in source.
+   Level 2 = do NOT click the text... SELECT it exactly.
+*/
+function setupSelectionPuzzle() {
+    document.addEventListener("mouseup", checkSelectionForLevel2);
+}
+
+function checkSelectionForLevel2() {
+    if (level2Unlocked) return;
+
+    const sel = window.getSelection().toString();
+    let normalized = sel.toLowerCase().replace(/\s+/g, " ").trim();
+
+    if (normalized === LEVEL2_TEXT_NORMALIZED) {
+        level2Unlocked = true;
+        document.removeEventListener("mouseup", checkSelectionForLevel2);
+        glitchAndGo();
+    }
+}
+
+/* ---------- GLITCH + BSOD + REDIRECT TO DRIVE (REAL LEVEL 2) ---------- */
+function glitchAndGo() {
+    if (linkCorruptInterval) clearInterval(linkCorruptInterval);
+
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.background = "#fff";
+    overlay.style.mixBlendMode = "difference";
+    overlay.style.zIndex = "9998";
+    overlay.style.animation = "glitchFlash 0.6s steps(2, jump-start)";
+
+    const style = document.createElement("style");
+    style.textContent = `
+        @keyframes glitchFlash {
+            0%   { opacity: 1; }
+            25%  { opacity: 0.2; transform: translate(-10px, 5px); }
+            50%  { opacity: 1;   transform: translate(10px, -5px); }
+            75%  { opacity: 0.3; transform: translate(-5px, -10px); }
+            100% { opacity: 1;   transform: translate(0, 0); }
+        }
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(overlay);
+
+    // fake BSOD after glitch, then redirect
+    setTimeout(() => {
+        overlay.remove();
+        showBSOD();
+        setTimeout(() => {
+            window.location.href = DRIVE_URL;
+        }, 1400);
+    }, 700);
+}
+
+function showBSOD() {
+    const bs = document.createElement("div");
+    bs.className = "bsod";
+    bs.innerHTML =
+        "<h2>:(</h2>" +
+        "<p>Your system ran into a problem and needs to restart.<br>" +
+        "We're just collecting some error info, and then we'll restart for you.</p>" +
+        "<p><br>0% complete<br><br>" +
+        "ERROR_CODE: LEVEL2_ACCESS_GRANTED<br>" +
+        "INFO: YOU WEREN'T SUPPOSED TO FIND THIS.</p>";
+    document.body.appendChild(bs);
+}
+
+/* ---------- JUMPSCARE FLASH ---------- */
+function flash() {
+    const f = document.createElement("div");
+    f.style.position = "fixed";
+    f.style.top = "0";
+    f.style.left = "0";
+    f.style.width = "100%";
+    f.style.height = "100%";
+    f.style.background = "white";
+    f.style.zIndex = "999";
+    f.style.opacity = "1";
+
+    document.body.appendChild(f);
+
+    setTimeout(() => {
+        f.style.transition = "opacity 0.2s";
+        f.style.opacity = "0";
+        setTimeout(() => f.remove(), 300);
+    }, 50);
+}
+
+/* ---------- CURSED AUDIO (LOW HUM) ---------- */
+function startCursedAudio() {
+    if (audioCtxStarted) return;
+    audioCtxStarted = true;
+
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.value = 35; // low hum
+
+        gain.gain.value = 0.02; // very quiet
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+
+        // slowly modulate the hum
+        setInterval(() => {
+            osc.frequency.setTargetAtTime(
+                30 + Math.random() * 20,
+                ctx.currentTime,
+                0.5
+            );
+        }, 2000);
+    } catch (e) {
+        // audio not supported or blocked, silently ignore
+    }
+}
+</script>
+
+</body>
+</html>
